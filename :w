@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <!-- Main Content -->
+  <div class="main-content">
+    <section class="hero is-medium is-hero-bar">
+      <div class="hero-body">
+        <div class="container has-text-centered">
+          <p class="title">
+            Chatroom
+          </p>
+          <p class="sub-title">
+            for testing purposes only
+          </p>
+        </div>
+      </div>
+      <div class="hero-foot">
+        <div class="container has-text-centered">
+          <button id="timerButton" class="button is-medium is-primary" onclick='toggleTimer()'>START TIMER</button>
+        </div
+      </div>
+    </section>
+    <section class="section is-main-section">
+      <div class="field has-addons">
+        <div class="control is-expanded">
+          <input id="message_input" class="input" type="text" placeholder="Your message">
+        </div>
+        <div class="control">
+          <button class="button is-info" onclick="sendMessage()">
+            Send 
+          </button>
+        </div>
+      </div>
+
+      <div class="field has-addons" style="align-items: center;">
+        <div class="control" style="flex-grow: 1; background: white;">
+          <input 
+            class="slider is-primary" 
+            type="range" 
+            step="1" 
+            min="1" 
+            max="99" 
+            value="50" 
+            autocomplete="off"
+            id="sliderInput" 
+            style="width: 100%; display: block; background: white;">
+        </div>
+        <p class="mr-6"><span id="sliderValue" class="ml-6">50</span>%</p>
+        <div class="control">
+          <button class="button is-info" onclick="sendMessage()">Send</button>
+        </div>
+      </div>
+
+      <ul id="messages"></ul>
+    </section>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script type="text/javascript">
+      var socket = io();
+      var timer = false;
+      var start = false;
+
+      // This listens for the 'my response' event you defined in Python
+      socket.on('my response', function(msg) {
+          console.log("Message received from server:", msg.data);
+          
+          // Optional: Append to the page so you don't just rely on the console
+          let item = document.createElement('li');
+          item.textContent = msg.data;
+          document.getElementById('messages').appendChild(item);
+      });
+
+    function sendMessage() {
+      var message_input = document.getElementById("message_input");
+      socket.emit('my broadcast event', {data: message_input.value});
+      message_input.value = "";
+    }
+
+    const slider = document.getElementById('sliderInput');
+    const output = document.getElementById('sliderValue');
+
+    slider.addEventListener('input', () => {
+      output.textContent = slider.value;
+    });
+
+    function toggleTimer() {
+      const timerButton = document.getElementById('timerButton');
+      if (!start) {
+        timerButton.classList.add("start");
+        start = true;
+        socket.emit('start_game');
+      }
+      timer = !timer;
+      socket.emit('toggle_timer_request', {status: timer});
+      timerButton.textContent = timer ? "Pause" : "Start";
+      console.log(timer);
+    }
+  </script>
+{% endblock %}

@@ -1,106 +1,99 @@
-2025-05-14 20:46:55,472 ERROR: Exception on /login [POST] [in /home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/flask/app.py:875]
-Traceback (most recent call last):
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/sqlalchemy/sql/base.py", line 2181, in _entity_namespace_key
-    return getattr(ns, key)  # type: ignore
-           ^^^^^^^^^^^^^^^^
-AttributeError: type object 'User' has no attribute 'user'
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
-    response = self.full_dispatch_request()
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
-    rv = self.handle_user_exception(e)
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
-    rv = self.dispatch_request()
-         ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
-    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hagen/Projects/empty_flask/app/auth/routes.py", line 15, in login
-    user = User.query.filter_by(user=form.username.data).first()
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/sqlalchemy/orm/query.py", line 1992, in filter_by
-    _entity_namespace_key(from_entity, key) == value
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/sqlalchemy/sql/base.py", line 2183, in _entity_namespace_key
-    raise exc.InvalidRequestError(
-sqlalchemy.exc.InvalidRequestError: Entity namespace for "user" has no property "user"
-2025-05-14 20:48:18,042 INFO: app startup [in /home/hagen/Projects/empty_flask/app/__init__.py:37]
-2025-05-14 20:53:04,297 INFO: app startup [in /home/hagen/Projects/empty_flask/app/__init__.py:37]
-2025-05-14 21:10:06,727 INFO: app startup [in /home/hagen/Projects/empty_flask/app/__init__.py:37]
-2025-05-14 21:11:26,680 INFO: app startup [in /home/hagen/Projects/empty_flask/app/__init__.py:37]
-2025-05-14 21:16:12,669 INFO: app startup [in /home/hagen/Projects/empty_flask/app/__init__.py:37]
-2025-05-14 21:17:26,350 INFO: app startup [in /home/hagen/Projects/empty_flask/app/__init__.py:37]
-2025-05-14 21:19:41,270 INFO: app startup [in /home/hagen/Projects/empty_flask/app/__init__.py:37]
-2025-05-14 21:19:48,677 INFO: app startup [in /home/hagen/Projects/empty_flask/app/__init__.py:37]
-2025-05-14 21:19:57,145 ERROR: Exception on /login [POST] [in /home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/flask/app.py:875]
-Traceback (most recent call last):
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
-    response = self.full_dispatch_request()
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
-    rv = self.handle_user_exception(e)
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
-    rv = self.dispatch_request()
-         ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
-    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hagen/Projects/empty_flask/app/auth/routes.py", line 19, in login
-    login_user(user, remember=form.remember_me.data)
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/flask_login/utils.py", line 180, in login_user
-    if not force and not user.is_active:
-                         ^^^^^^^^^^^^^^
-AttributeError: 'User' object has no attribute 'is_active'
-2025-05-14 21:42:14,233 INFO: app startup [in /home/hagen/Projects/empty_flask/app/__init__.py:42]
-2025-05-14 21:42:21,380 ERROR: Exception on / [GET] [in /home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/flask/app.py:875]
-Traceback (most recent call last):
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
-    response = self.full_dispatch_request()
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
-    rv = self.handle_user_exception(e)
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
-    rv = self.dispatch_request()
-         ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
-    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hagen/Projects/empty_flask/app/main/routes.py", line 8, in index
-    return render_template('index.html', title='Home')
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/flask/templating.py", line 150, in render_template
-    return _render(app, template, context)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/flask/templating.py", line 131, in _render
-    rv = template.render(context)
-         ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
-    self.environment.handle_exception()
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
-    raise rewrite_traceback_stack(source=source)
-  File "/home/hagen/Projects/empty_flask/app/templates/index.html", line 1, in top-level template code
-    {% extends "base.html" %}
-  File "/home/hagen/Projects/empty_flask/app/templates/base.html", line 48, in top-level template code
-    <a class="button is-light" href="{{ url_for('login') }}">
-    ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/flask/app.py", line 1121, in url_for
-    return self.handle_url_build_error(error, endpoint, values)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/flask/app.py", line 1110, in url_for
-    rv = url_adapter.build(  # type: ignore[union-attr]
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hagen/Projects/empty_flask/venv/lib/python3.12/site-packages/werkzeug/routing/map.py", line 924, in build
-    raise BuildError(endpoint, values, method, self)
-werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'login'. Did you mean 'auth.login' instead?
-2025-05-14 21:42:54,668 INFO: app startup [in /home/hagen/Projects/empty_flask/app/__init__.py:42]
-2025-05-14 21:53:46,486 INFO: app startup [in /home/hagen/Projects/empty_flask/app/__init__.py:42]
-2025-05-14 21:55:03,947 INFO: app startup [in /home/hagen/Projects/empty_flask/app/__init__.py:42]
-2025-05-14 21:56:21,137 INFO: app startup [in /home/hagen/Projects/empty_flask/app/__init__.py:42]
-2025-05-14 21:57:31,689 INFO: app startup [in /home/hagen/Projects/empty_flask/app/__init__.py:42]
+2026-01-11 14:51:56,748 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:45]
+2026-01-11 14:55:29,206 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:45]
+2026-01-11 14:59:46,130 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:45]
+2026-01-11 15:00:31,736 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:45]
+2026-01-11 15:00:46,154 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:45]
+2026-01-11 15:01:46,865 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:45]
+2026-01-11 15:03:26,817 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:03:30,789 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:03:31,057 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:03:43,565 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:20:39,844 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:23:18,152 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:23:21,396 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:23:21,663 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:24:18,914 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:24:19,181 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:27:54,501 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:27:54,798 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:29:19,521 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:29:19,808 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:29:50,507 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:29:50,788 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:35:03,186 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:35:03,481 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:35:47,678 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:35:47,967 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:36:37,468 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:36:37,754 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:42:24,682 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:42:24,952 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:42:30,491 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:42:30,778 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:44:07,074 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:44:07,370 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:45:12,491 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:45:12,782 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:46:15,496 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:46:15,788 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:46:45,528 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:46:45,831 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:46:57,068 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:46:57,334 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:47:25,251 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:47:25,534 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:47:43,005 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:47:43,303 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:49:05,537 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:49:05,833 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:50:31,531 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:50:31,829 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:51:08,352 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:51:08,638 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:51:18,775 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:51:19,062 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:53:23,125 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:53:23,415 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:54:31,219 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:54:31,505 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:54:56,831 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:54:57,116 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:56:45,619 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:56:45,921 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:57:24,918 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:57:25,211 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:58:55,356 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 15:58:55,660 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 16:00:07,871 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 16:00:08,161 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 16:02:11,992 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 16:02:12,294 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 16:04:14,236 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 16:04:14,535 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 16:04:30,671 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 16:04:30,966 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 16:05:27,145 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 16:05:27,448 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 18:38:40,089 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 18:38:40,361 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 18:40:20,319 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 18:40:20,597 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 18:41:32,006 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-11 18:41:32,272 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:47]
+2026-01-13 21:42:17,436 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:50]
+2026-01-13 21:42:17,713 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:50]
+2026-01-13 21:46:11,702 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:50]
+2026-01-13 21:46:12,005 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:50]
+2026-01-13 21:51:42,250 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:50]
+2026-01-13 21:51:42,553 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:50]
+2026-01-13 21:52:42,485 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:50]
+2026-01-13 21:52:42,773 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:50]
+2026-01-13 21:56:04,507 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:50]
+2026-01-13 21:56:07,071 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:50]
+2026-01-13 21:56:07,358 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:50]
+2026-01-13 22:00:29,450 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:50]
+2026-01-13 22:00:31,321 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:50]
+2026-01-13 22:00:31,584 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:50]
+2026-01-13 22:03:03,864 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:50]
+2026-01-13 22:03:05,411 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:50]
+2026-01-13 22:03:05,675 INFO: app startup [in /home/hagen/Projects/flask_websocket/app/__init__.py:50]
