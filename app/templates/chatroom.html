@@ -16,12 +16,16 @@
       </div>
       <div class="hero-foot">
         <div class="container has-text-centered">
-          <button id="timerButton" class="button is-medium is-primary" onclick='toggleTimer()'>START TIMER</button>
+          <button id="startStopButton" class="button is-medium is-primary" onclick='toggleActive()'>START</button>
+          <button id="timerButton" class="button is-medium is-primary" onclick='toggleTimer()'>PAUSE</button>
+          <button id="nextButton" class="button is-medium is-primary" onclick='nextRound()'>NEXT</button>
+          <button id="previousButton" class="button is-medium is-primary" onclick='previousRound()'>PREVIOUS</button>
         </div
         <div class="container has-text-centered">
           <progress id="timer_bar" class="progress is-primary" value="0" max="30">
           </progress>
-          <p id="timer_count"></p>
+          <p class="sub-title" id="timer_count"></p>
+          <p class="sub-title" id="round_count"></p>
         </div>
       </div>
     </section>
@@ -64,7 +68,7 @@
 {% block scripts %}
   <script type="text/javascript">
       var socket = io();
-      var timer = false;
+      var pause = false;
       var start = false;
 
       // This listens for the 'my response' event you defined in Python
@@ -76,21 +80,17 @@
           item.textContent = msg.data;
           document.getElementById('messages').appendChild(item);
       });
-    socket.on('timer_update', function(data) {
-        console.log("Time received:", data.remaining_ms);
-        // Update your HTML element here
-        var timerBar = document.getElementById('timer_bar');
-        var timerCount = document.getElementById('timer_count');
 
-        if (data.is_paused) {
-          timerBar.classList.replace("is-primary", "is-warning");
-        } else {
-          timerBar.classList.replace("is-warning", "is-primary");
-          var timerSeconds = Math.floor(data.remaining_ms/1000);
-          timerBar.value = timerSeconds;
-          timerCount.textContent = timerSeconds.toString();
-        }
+    socket.on('timer_status_update', function(data) {
+      pause = data.is_paused;
+      start = data.is_active;
+      updateUI(data.remaining_ms, data.current_round);
+      console.log("Time received:", data.remaining_ms);
+      console.log("Round:", data.current_round);
+      console.log("Active:", data.is_active);
+      console.log("Paused:", data.is_paused);
     });
+
     function sendMessage() {
       var message_input = document.getElementById("message_input");
       socket.emit('my broadcast event', {data: message_input.value});
@@ -104,18 +104,54 @@
       output.textContent = slider.value;
     });
 
-    function toggleTimer() {
-      const timerButton = document.getElementById('timerButton');
+    function updateUI(value, round) {
+      var timerBar = document.getElementById('timer_bar');
+      var timerCount = document.getElementById('timer_count');
+      var roundCount= document.getElementById('round_count');
       if (!start) {
-        timerButton.classList.add("start");
-        start = true;
+        timerBar.classList.replace("is-primary", "is-danger");
+        timerBar.classList.replace("is-warning", "is-danger");
+      } else {
+        timerBar.classList.replace("is-danger", "is-primary");
+      }
+      if (pause) {
+        timerBar.classList.replace("is-primary", "is-warning");
+      } else {
+        timerBar.classList.replace("is-warning", "is-primary");
+      } 
+
+      var timerSeconds = Math.floor(value/1000);
+      timerBar.value = timerSeconds;
+      timerCount.textContent = timerSeconds.toString();
+      roundCount.textContent = round.toString();
+
+      const activeButton = document.getElementById('startStopButton');
+      activeButton.textContent = start ? "STOP" : "START";
+      const pauseButton = document.getElementById('timerButton');
+      pauseButton.textContent = pause ? "UNPAUSE" : "PAUSE";
+    }
+
+    function toggleActive() {
+      if (!start) {
         socket.emit('start_game');
       } else {
+        socket.emit('stop_game');
+      }
+    }
+
+    function toggleTimer() {
+      if (start) {
         socket.emit('toggle_pause');
       }
-      timer = !timer;
-      timerButton.textContent = timer ? "Pause" : "Start";
-      console.log(timer);
     }
+
+    function nextRound() {
+      socket.emit('next_round');
+    }
+
+    function previousRound() {
+      socket.emit('previous_round');
+    }
+
   </script>
 {% endblock %}
